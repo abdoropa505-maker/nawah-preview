@@ -1,0 +1,228 @@
+#A corner of the real street, packed: it carries its own textures, so it
+#opens in a fresh clone with no asset library. Same kit, same light, same
+#camera height as scenes/street-real.nawah, cut to the junction at the far end.
+#Built by tools/pack-scene.py; do not edit the model paths by hand.
+
+# The real street, built to a city-block layout: 14 m of carriageway, two
+# lanes each way, a 2 m pavement on both sides with a 0.15 m kerb face,
+# painted markings, drains at the kerb, and street furniture on a cadence.
+# Ground is the photographed asphalt with the detail and wear pass.
+name Street Corner (packed)
+
+model scenes/packed/models/ground.glb
+material.detail asphalt 6.0 0.45
+material.tint 0.62 0.61 0.59
+material.roughnessFloor 0.55
+texture.maxSize 512
+
+model scenes/packed/models/kerb-pavement-20.glb at 5.5 0 90
+model scenes/packed/models/kerb-pavement-20.glb at -5.5 0 90 rot 180
+model scenes/street/markings-centre-20.glb at 0 0 90
+model scenes/street/markings-edge-20.glb at 2.6 0 90
+model scenes/street/markings-edge-20.glb at -2.6 0 90 rot 180
+model scenes/packed/models/kerb-pavement-20.glb at 5.5 0 110
+model scenes/packed/models/kerb-pavement-20.glb at -5.5 0 110 rot 180
+model scenes/street/markings-centre-20.glb at 0 0 110
+model scenes/street/markings-edge-20.glb at 2.6 0 110
+model scenes/street/markings-edge-20.glb at -2.6 0 110 rot 180
+
+# Drains at the kerb, staggered so the two sides are not mirrors.
+model scenes/street/drain-manhole.glb at 5.32 0 96
+model scenes/street/drain-manhole.glb at -5.32 0 118
+model scenes/street/drain-manhole.glb at 5.32 0 85
+model scenes/street/drain-manhole.glb at -5.32 0 107
+model scenes/street/drain-manhole.glb at 5.32 0 129
+
+# Street furniture on a cadence: lamps every 30 m on both pavements,
+# signs and a traffic light where a junction would be.
+# Street lamps: an American pole with a cobra arm and a shoebox head, on a 30 m
+# cadence, alternating sides. The Victorian lantern is gone: it read as Europe.
+# Pavement clutter, real photographed props at their measured metre sizes: a
+# bin outside a shopfront, a hydrant at the kerb, seating to sit on, planters at
+# the building line. Placed where a shop would put them, not on a grid.
+model scenes/props/barrier.glb at 5.8 0.15 88.0 rot 0
+
+# The scanned Baltimore rowhouses, standing on the left kerb. Scale 0.52 comes
+# from the model's own units against a real storey height, not from the file
+# claiming metres: at 1.0 the houses are 29 units tall, which is 29 m, so the
+# row is scaled until a storey reads as a storey. Rotation 90 turns its frontage
+# from local +z to world +x, which is the street.
+# "Rowhouses on 29th St. Baltimore" by Taylor, CC-BY 4.0, see CREDITS.md.
+# The scan is one photograph over a whole building: every texel it has is
+# visible on screen, so it gets the most the machine can hold. The kit facades
+# tile their maps every 0.75 to 2.7 m and are already at their density at 512.
+model scenes/street/lamp-american.glb at -6.55 0.15 83 rot 90
+model scenes/street/lamp-american.glb at 6.55 0.15 98 rot -90
+model scenes/street/lamp-american.glb at -6.55 0.15 113 rot 90
+model scenes/street/lamp-american.glb at 6.55 0.15 128 rot -90
+model scenes/street/lamp-american.glb at -6.55 0.15 143 rot 90
+
+# Party walls closing the ends of the scanned row, so an end reads as a wall
+# instead of the scan's shell.
+
+# Balboa is the corner store at the end of the right-hand row. Measured from its
+# own vertices it is 16.32 m across the frontage and 9.35 m deep; rotated -90 the
+# frontage runs along Z and the front face lands at x 9.65, just behind the
+# pavement's inner edge at 9.5. Its north face stops at z 130.3, a kerb's width
+# short of the cross street.
+
+# Vehicles: the ordinary cars that make an empty street read as a street.
+# Each is measured against its own bounds, wheels on the asphalt in the parking
+# lane, parallel to the kerb and facing the direction of travel on its side.
+# Balboa on the corner where the row ends: 16 m of frontage cleared for it,
+# the cross street beyond, and its own row starting on the far side.
+model scenes/scan/balboa-corner.glb at 9.0 0.1 121.0 rot -90 tex 2048
+
+# The block ends at a T junction: Balboa sits on the corner, the cross street
+# runs across the end of the view, and its far row closes the vanishing point.
+# Main street pavement runs on to the corner at z 134, then the junction's corner
+# fillets turn into the cross street's own pavement, which gives Balboa's
+# cross-street frontage the same 4 m of pavement as its street frontage.
+model scenes/packed/models/kerb-pavement-14.glb at 5.5 0 127
+model scenes/packed/models/kerb-pavement-14.glb at -5.5 0 127 rot 180
+model scenes/street/markings-edge-14.glb at 2.6 0 127
+model scenes/street/markings-edge-14.glb at -2.6 0 127 rot 180
+model scenes/street/markings-centre-14.glb at 0 0 127
+model scenes/packed/models/junction-4way.glb at 0 0.152 139.5
+model scenes/street/markings-zebra.glb at 0 0.006 136.0
+model scenes/street/stop-bar-11.glb at 0 0.006 133.0
+# The cross street's carriageway runs along X, 11 m kerb to kerb, z 134 to 145,
+# with a solid edge line at each parking lane and its centre line beyond the
+# junction box.
+model scenes/street/markings-edge-20.glb at -30 0 136.6 rot 90
+model scenes/street/markings-edge-20.glb at -10 0 136.6 rot 90
+model scenes/street/markings-edge-20.glb at 10 0 136.6 rot 90
+model scenes/street/markings-edge-20.glb at 30 0 136.6 rot 90
+model scenes/street/markings-edge-20.glb at -30 0 142.4 rot 90
+model scenes/street/markings-edge-20.glb at -10 0 142.4 rot 90
+model scenes/street/markings-edge-20.glb at 10 0 142.4 rot 90
+model scenes/street/markings-edge-20.glb at 30 0 142.4 rot 90
+model scenes/street/markings-centre-20.glb at -30 0 139.5 rot 90
+model scenes/street/markings-centre-20.glb at 30 0 139.5 rot 90
+# The near side of the cross street: the pavement Balboa's north face stands on.
+model scenes/packed/models/kerb-pavement-20.glb at 19.5 0 134 rot 90
+model scenes/packed/models/kerb-pavement-20.glb at -19.5 0 134 rot 90
+# Far pavement, 4 m wide behind a kerb face at z 145, running across the mouth of
+# our street because the junction is a T.
+model scenes/packed/models/kerb-pavement-20.glb at -30 0 145 rot -90
+model scenes/packed/models/kerb-pavement-20.glb at -10 0 145 rot -90
+model scenes/packed/models/kerb-pavement-20.glb at 10 0 145 rot -90
+model scenes/packed/models/kerb-pavement-20.glb at 30 0 145 rot -90
+# The cross street's own row, facing us across the junction, so the view ends on
+# a wall of buildings instead of running out into sky. Laid out by cumulative
+# width from the models' own measurements, not on a fixed pitch: a 10.8 m
+# building on a 7 m pitch stands inside its neighbours and the frontage reads as
+# a pile of intersecting walls.
+model scenes/packed/models/b03-brick-far.glb at -31.80 0.15 149.3 rot 180
+model scenes/packed/models/b06-brick-far.glb at -24.30 0.15 149.3 rot 180
+model scenes/packed/models/b00-brick-far.glb at -15.30 0.15 149.3 rot 180
+model scenes/packed/models/b09-brick-far.glb at -7.80 0.15 149.3 rot 180
+model scenes/packed/models/b04-plaster-far.glb at 0.60 0.15 149.3 rot 180
+model scenes/packed/models/b08-stone-far.glb at 10.95 0.15 149.3 rot 180
+model scenes/packed/models/b01-plaster-far.glb at 18.60 0.15 149.3 rot 180
+model scenes/packed/models/b07-plaster-far.glb at 25.35 0.15 149.3 rot 180
+model scenes/packed/models/b10-plaster-far.glb at 32.10 0.15 149.3 rot 180
+model scenes/street/lamp-american.glb at 7.0 0.15 144.2 rot 90
+model scenes/street/lamp-american.glb at -7.0 0.15 144.2 rot -90
+
+# The south end, mirrored from the north: the rows start at z 6 and without a
+# junction here the street runs out into bare ground the moment the camera
+# turns round. Same kit, same far-row variants, rotated to face back up the
+# street.
+
+# The two rows only ran from z 41 on the +x side and z 62.7 on the -x side, so
+# south of those points the street had no frontage and what you saw was the
+# exposed flank of the first building in each row: a tall blank wall where a
+# shopfront should be. These are the same kit, laid south from z 6 in cumulative
+# widths so the row runs unbroken to where the existing buildings start.
+
+# The four shop-*.glb overlays that used to dress the south stretch of the +x row
+# are gone. They were an older shopfront kit, their glazing is opaque (alpha 1.0
+# in the model), and now that alpha reaches the blend an opaque pane is a flat
+# mirror of the probe - which is the pale blue-grey slab that stood in front of
+# a shopfront in the south view. The facade kit builds its own shopfronts with
+# rooms behind them now, so these were duplicating frontage and fighting it.
+
+# BEGIN VEHICLES
+# Each car gets the soft dark it puts on the road under it. A car with nothing
+# under its tyres floats, and no amount of work on the car fixes that. Placed
+# for the hero camera: one going away up the street, one parked at the kerb on
+# the near side, one coming the other way at distance so the street has traffic
+# in it at two depths.
+# END VEHICLES
+
+# BEGIN FURNITURE
+# The small things a pavement has. Every dimension is the real one: a meter head
+# at 1.25 m, a bollard at 0.9 m, a rack hoop at 0.85 m, a news box at 1.07 m.
+# They are what carries a person's scale without a person in the frame, and they
+# sit at the kerb where the eye tracks the edge of the pavement.
+# The same pieces again north of the hero camera, so the near pavement has the
+# kerb line doing something in the foreground rather than running empty.
+# Marks on the pavement: a repair, and the stains that collect around it. These
+# are geometry rather than texture because at this camera's angle a texture mark
+# is averaged away along the view, while a patch is the same size on screen at
+# any distance.
+# The writing on the street. Blade signs hang off the wall and face down the
+# street, so they are the one lettering a camera at eye level can read from a
+# distance; the fascia signs above the shopfronts are built into the facades.
+# Each one hangs on a wall, at the facade line of the building it belongs to,
+# which is where the facades actually sit: 6.2 to 9.6 m out, not at the kerb.
+# The first attempt put them at the kerb line, so they stood in the road on
+# their own with nothing holding them up.
+# On the wall of the corner building, not out over the kerb: the plate belongs
+# to the building, and at the kerb line it hung in mid-air over the pavement.
+# END FURNITURE
+# BEGIN SHOPS
+# Real storefront parts on the shop fronts, from the library's measured props.
+# END SHOPS
+# The rest of the block: the facade kit's buildings, filling the left side and
+# continuing past the shops, so the street is continuous until the scans land.
+model scenes/packed/models/b09-brick.glb at -9.4 0.15 83.70 rot 90
+model scenes/packed/models/b10-plaster.glb at -9.3 0.15 89.40 rot 90
+model scenes/packed/models/b11-stone.glb at -7.5 0.15 95.40 rot 90
+model scenes/packed/models/b03-brick.glb at -8.00 0.15 101.90 rot 90
+model scenes/packed/models/b05-stone.glb at -7.90 0.15 108.20 rot 90
+model scenes/packed/models/b02-stone.glb at -9.20 0.15 116.45 rot 90
+model scenes/packed/models/b01-plaster.glb at -7.85 0.15 124.10 rot 90
+model scenes/packed/models/b05-stone.glb at 6.2 0.15 86.30 rot -90
+model scenes/packed/models/b04-plaster.glb at 7.5 0.15 95.00 rot -90
+model scenes/packed/models/b03-brick.glb at 8 0.15 103.40 rot -90
+# The corner lot: one storey, 7.14 m of frontage, meeting Balboa's south face.
+# It is deliberately low, so a metre of Balboa's pale end wall shows above its
+# roof the way the end of a taller corner store does over a neighbour.
+model scenes/packed/models/b12-corner-brick.glb at 8.0 0.15 109.97 rot -90
+# The joint between the neighbour and the corner store: a party wall in the
+# 0.36 m between the neighbour's south face at z 113.54 and Balboa's at 113.90,
+# so neither end is an exposed cut edge.
+model scenes/packed/models/party-wall-4.glb at 13.5 0.15 113.72 rot 90
+
+
+# Density: props on a cadence down both pavements. Everything here is a
+# file that exists in the library today; nothing is a stand-in.
+
+
+# Frontage: individual buildings from the facade kit, one per lot, each with
+# its own width, height, family and ground floor, set back off the pavement edge
+# by a little so the frontage steps rather than runs dead straight.
+
+# so the pavement reads in front of them. Three families alternating, with
+# a gap where a side street would be.
+
+# The hero camera: down the street toward the junction, so the frame has the
+# rows receding, the junction closing it, and the pavement in the near corner
+# where a person's scale reads. The south view, looking back at the near
+# junction, lives in street-south.nawah.
+camera.position 2.45 1.72 85.0
+camera.target 1.60 2.20 142.0
+camera.fov 58
+
+environment scenes/sky/daylight.hdr
+environment.intensity 0.50
+light.direction 0.494 -0.42 -0.761
+light.color 1.0 0.94 0.85
+light.intensity 11.0
+sky.zenith 0.10 0.24 0.60
+sky.horizon 0.62 0.68 0.76
+sky.ground 0.10 0.10 0.10
+sky.fog 0.0011
+sky.envvisible 0

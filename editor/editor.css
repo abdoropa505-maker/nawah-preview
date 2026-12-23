@@ -1,0 +1,678 @@
+/* The editor's own chrome. Section 2.1's regions, section 14's sizing rules.
+   Dark, because a viewport is looked at through it, and the accent is the same
+   teal the engine page already uses so the two do not look like two products. */
+
+.nawah-editor {
+  --ed-bg: #0b1016;
+  --ed-panel: #121a23;
+  --ed-panel-2: #0f161e;
+  --ed-line: #1f2b37;
+  --ed-line-soft: #18222d;
+  --ed-text: #e7eef6;
+  --ed-dim: #8fa0b2;
+  --ed-dim-2: #6a7a8b;
+  --ed-accent: #35e0cc;
+  --ed-warn: #f0a04b;
+  --ed-error: #ff8f7a;
+  --ed-on: #0b3a34;
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  background: var(--ed-bg);
+  color: var(--ed-text);
+  font: 12px/1.4 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, sans-serif;
+  direction: ltr;
+  overflow: hidden;
+}
+.nawah-editor [hidden] { display: none !important; }
+.nawah-editor .grow { flex: 1 1 auto; }
+.nawah-editor .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+.nawah-editor .hint { color: var(--ed-dim-2); font-size: 11px; line-height: 1.5; margin: 6px 0 0; }
+.nawah-editor .ic { display: block; }
+.nawah-editor .ic-wrap { display: inline-flex; align-items: center; justify-content: center; color: var(--ed-dim); }
+
+/* ---- title bar ---- */
+.nawah-editor .titlebar {
+  display: flex; align-items: center; gap: 8px;
+  height: 30px; padding: 0 10px;
+  background: linear-gradient(180deg, #131c26, #0e151d);
+  border-bottom: 1px solid var(--ed-line);
+  font-size: 11.5px;
+}
+.nawah-editor .titlebar .brand-mark { color: var(--ed-accent); }
+.nawah-editor .app-name { font-weight: 700; letter-spacing: .06em; }
+.nawah-editor .divider { width: 1px; height: 14px; background: var(--ed-line); }
+.nawah-editor .title-project { color: #cfe0ee; font-weight: 600; }
+/* One line a stranger can read: what this engine can actually do today. It sits
+   under the title bar, never wraps, and fades the tail rather than clipping a
+   word on a narrow phone. */
+.nawah-editor .status-line {
+  display: flex; align-items: center; gap: 4px; flex: 0 0 auto;
+  padding: 5px 8px; font-size: 10px; line-height: 2; color: #9fb2c4;
+  background: #0b1218; border-bottom: 1px solid var(--ed-line);
+  white-space: nowrap; overflow: hidden; direction: rtl;
+}
+.nawah-editor .status-line-phase { color: #a8f5ea; font-weight: 600; }
+.nawah-editor .status-line-sep { color: #4b5b6b; }
+.nawah-editor .status-line-item { color: #9fb2c4; }
+.nawah-editor .title-scene { color: var(--ed-dim); }
+.nawah-editor .title-sep { color: var(--ed-dim-2); }
+.nawah-editor .dirty { color: var(--ed-warn); font-weight: 800; }
+.nawah-editor .title-note { color: var(--ed-dim-2); font-variant-numeric: tabular-nums; }
+
+/* ---- menu bar ---- */
+.nawah-editor .menubar {
+  display: flex; align-items: center; gap: 2px; height: 28px; padding: 0 6px;
+  background: var(--ed-panel-2); border-bottom: 1px solid var(--ed-line);
+}
+.nawah-editor .menu-root {
+  padding: 5px 10px; border: 0; border-radius: 5px; background: transparent;
+  color: var(--ed-text); font: inherit; cursor: pointer;
+}
+.nawah-editor .menu-root:hover, .nawah-editor .menu-root[aria-expanded="true"] { background: #1c2833; }
+.nawah-editor .menu-root:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: -2px; }
+
+.menu-panel {
+  position: fixed; z-index: 400; min-width: 316px; max-height: 70vh; overflow-y: auto;
+  padding: 5px; border: 1px solid #26343f; border-radius: 8px;
+  /* Opaque on purpose: a translucent menu over the toolbar and the tab strip
+     shows the controls behind it half-lit, and a clipped label under a menu
+     reads as a broken tab rather than as a covered one. */
+  background: #101821;
+  box-shadow: 0 18px 40px #000000a8;
+  font: 12px/1.35 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  color: #e7eef6; direction: ltr;
+}
+.menu-panel .menu-item {
+  display: flex; align-items: center; gap: 8px; width: 100%;
+  padding: 6px 8px; border: 0; border-radius: 5px; background: transparent;
+  color: inherit; font: inherit; text-align: left; cursor: pointer;
+}
+.menu-panel .menu-item:hover, .menu-panel .menu-item:focus-visible { background: #1d2b37; outline: none; }
+.menu-panel .menu-item.disabled { color: #6d7d8d; cursor: not-allowed; }
+.menu-panel .menu-item.disabled .ic-wrap { color: #4d5b69; }
+.menu-panel .menu-label { flex: 0 0 auto; }
+.menu-panel .menu-why { flex: 1 1 auto; color: #7b6a5a; font-size: 10.5px; text-align: right; max-width: 300px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.menu-panel .menu-shortcut { margin-left: auto; color: #7f8fa0; font-size: 10.5px; letter-spacing: .04em; }
+.menu-panel .menu-note { color: #6a7a8b; font-size: 10px; }
+.menu-panel .menu-sep { height: 1px; margin: 4px 6px; background: #22303c; }
+.menu-panel .menu-group-title { padding: 5px 8px 2px; color: #6f8194; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.menu-panel .menu-sub { display: flex; flex-direction: column; }
+.menu-panel .menu-item.sub { padding-left: 26px; color: #c4d2df; }
+
+/* ---- toolbar ---- */
+.nawah-editor .toolbar {
+  display: flex; align-items: center; gap: 3px; height: 34px; padding: 0 8px;
+  background: var(--ed-panel); border-bottom: 1px solid var(--ed-line);
+}
+.nawah-editor .tb-btn {
+  display: inline-flex; align-items: center; gap: 5px; height: 24px; min-width: 26px;
+  padding: 0 7px; border: 1px solid transparent; border-radius: 5px;
+  background: transparent; color: #cbd8e5; font: inherit; cursor: pointer;
+}
+.nawah-editor .tb-btn:hover { background: #1a2531; border-color: #24323e; }
+.nawah-editor .tb-btn.on { background: var(--ed-on); border-color: #1f8f80; color: #a8f5ea; }
+.nawah-editor .tb-btn.disabled { opacity: .42; cursor: not-allowed; }
+.nawah-editor .tb-btn:focus-visible { outline: 2px solid var(--ed-accent); outline-offset: -1px; }
+.nawah-editor .tb-badge { font-size: 9.5px; letter-spacing: .08em; color: #93a5b6; }
+.nawah-editor .tb-btn.on .tb-badge { color: #7fe9d8; }
+.nawah-editor .tb-sep { width: 1px; height: 18px; margin: 0 5px; background: var(--ed-line); }
+
+/* ---- dock ---- */
+/* The workspace is the window: title bar, menu bar, toolbar, dock, status bar,
+   stacked, with the dock taking what is left. Without this the dock grows past
+   the bottom of the window and the last row of panels is cut off. */
+.nawah-editor .workspace { position: absolute; inset: 0; display: flex; flex-direction: column; }
+.nawah-editor .dock { flex: 1 1 auto; min-height: 0; display: flex; flex-direction: column; position: relative; overflow: hidden; background: var(--ed-bg); }
+/* A split takes the space its parent gives it. A height of 100% here fights the
+   flex share the dock sets on each child, and the row that loses that fight is
+   the bottom one: the project and console row came out half the height it was
+   asked for. */
+.nawah-editor .split { display: flex; flex: 1 1 0; min-width: 0; min-height: 0; overflow: hidden; }
+.nawah-editor .split.col { flex-direction: column; }
+.nawah-editor .split.row { flex-direction: row; }
+.nawah-editor .splitter { flex: 0 0 4px; background: var(--ed-line-soft); cursor: col-resize; }
+.nawah-editor .splitter.col { cursor: row-resize; }
+.nawah-editor .splitter:hover { background: #2b6f68; }
+.nawah-editor .pane { display: flex; flex-direction: column; min-width: 60px; min-height: 0; overflow: hidden; background: var(--ed-panel-2); }
+.nawah-editor .pane.tabs { border-right: 1px solid var(--ed-line-soft); }
+.nawah-editor .pane.floating {
+  position: absolute; z-index: 120; border: 1px solid #2a3946; border-radius: 7px;
+  box-shadow: 0 16px 40px #000000a0; overflow: hidden; background: var(--ed-panel);
+}
+.nawah-editor .tabbar {
+  display: flex; align-items: center; gap: 2px; height: 26px; padding: 0 4px;
+  background: #0d141c; border-bottom: 1px solid var(--ed-line);
+}
+.nawah-editor .tab {
+  display: inline-flex; align-items: center; gap: 6px; height: 21px; padding: 0 7px;
+  border: 0; border-radius: 4px; background: transparent; color: var(--ed-dim);
+  font: inherit; font-size: 11px; cursor: pointer;
+  flex: 0 0 auto; min-width: 0; max-width: 160px;
+}
+.nawah-editor .tabbar { min-width: 0; }
+.nawah-editor .tab-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nawah-editor .tab-close { flex: 0 0 auto; }
+.nawah-editor .tab.on { background: #1a2531; color: #e7eef6; }
+.nawah-editor .tab:hover { color: #d5e3f0; }
+.nawah-editor .tab-close { display: inline-flex; opacity: .55; }
+.nawah-editor .tab-close:hover { opacity: 1; color: var(--ed-error); }
+.nawah-editor .tab-tool { border: 0; background: transparent; color: var(--ed-dim-2); cursor: pointer; padding: 2px 4px; }
+.nawah-editor .tab-tool:hover { color: var(--ed-accent); }
+.nawah-editor .pane-body { flex: 1 1 auto; min-height: 0; overflow: auto; position: relative; }
+.nawah-editor .pane-body[data-edge="center"] { box-shadow: inset 0 0 0 2px #35e0cc66; }
+.nawah-editor .pane-body[data-edge="left"] { box-shadow: inset 3px 0 0 0 #35e0cc; }
+.nawah-editor .pane-body[data-edge="right"] { box-shadow: inset -3px 0 0 0 #35e0cc; }
+.nawah-editor .pane-body[data-edge="top"] { box-shadow: inset 0 3px 0 0 #35e0cc; }
+.nawah-editor .pane-body[data-edge="bottom"] { box-shadow: inset 0 -3px 0 0 #35e0cc; }
+
+/* ---- panels ---- */
+.nawah-editor .panel-body { padding: 6px; display: flex; flex-direction: column; gap: 6px; height: 100%; }
+/* The project panel's own chrome (search box, two transfer buttons) was eating
+   most of a short panel and leaving the list a 49px window: one row and a
+   slice. Compact them on a desktop pointer so the list gets the height. */
+@media (min-width: 1025px) {
+  .nawah-editor .panel-body.project .search { padding: 3px 7px; font-size: 11px; }
+  .nawah-editor .panel-body.project .row { gap: 4px; }
+  .nawah-editor .panel-body.project .row .btn.wide { padding: 3px 6px; font-size: 10.5px; min-height: 0; line-height: 1.5; }
+}
+.nawah-editor .search {
+  width: 100%; padding: 5px 7px; border: 1px solid var(--ed-line); border-radius: 5px;
+  background: #0a1119; color: var(--ed-text); font: inherit; font-size: 11.5px;
+}
+.nawah-editor .search:focus { outline: 2px solid #2b6f68; outline-offset: -1px; }
+.nawah-editor .hier-top { display: flex; gap: 6px; align-items: stretch; }
+.nawah-editor .hier-top .search { flex: 1 1 auto; min-width: 0; }
+.nawah-editor .btn.addmode { flex: 0 0 auto; padding: 0 10px; font-size: 11.5px; white-space: nowrap; }
+.nawah-editor .tree, .nawah-editor .project-body, .nawah-editor .log { flex: 1 1 auto; overflow: auto; }
+/* A list that ends exactly at the panel edge slices its last row in half, which
+   reads as broken. A short fade says there is more below instead. */
+/* A list that ends flush with its edge reads as a sliced row: the last row is
+   whole, but there is nothing under it to say so. 28px of run-out plus matching
+   scroll padding, on every scrolling list rather than one panel at a time. */
+.nawah-editor .tree, .nawah-editor .project-body, .nawah-editor .log, .nawah-editor .pane-body, .nawah-editor .recent-list, .nawah-editor .rebind-list {
+  padding-bottom: 28px;
+  scroll-padding-block-end: 28px;
+}
+/* The fade is one row tall (22px), not 10px: a row that lands on the bottom
+   edge dissolves completely instead of showing a hard cut through its middle,
+   which is what made the project list read as sliced. */
+.nawah-editor .project-body, .nawah-editor .tree, .nawah-editor .log {
+  mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, #000 calc(100% - 22px), transparent 100%);
+  scroll-snap-type: y proximity;
+  overscroll-behavior: contain;
+}
+.nawah-editor .project-body > .asset, .nawah-editor .project-body > .group-title,
+.nawah-editor .tree .tree-row, .nawah-editor .log > div {
+  scroll-snap-align: start;
+}
+.nawah-editor .tree-row {
+  display: flex; align-items: center; gap: 6px; padding: 3px 5px; border-radius: 4px;
+  font-size: 11.5px; cursor: default;
+}
+.nawah-editor .tree-row.child { padding-left: 18px; cursor: pointer; }
+.nawah-editor .tree-row.child:hover { background: #182330; }
+.nawah-editor .tree-row.selected { background: #143a36; box-shadow: inset 2px 0 0 var(--ed-accent); }
+.nawah-editor .tree-row.locked { color: var(--ed-dim-2); }
+.nawah-editor .tree-row.root { color: #cfdcea; font-weight: 600; }
+.nawah-editor .tree-row.dragging { opacity: .55; }
+.nawah-editor .tree-row.drop-target { background: #1d3f5a; box-shadow: inset 0 0 0 1px var(--ed-accent); }
+.nawah-editor .row-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nawah-editor .row-note { margin-left: auto; color: var(--ed-dim-2); font-size: 10px; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.nawah-editor .twisty { width: 10px; color: var(--ed-dim-2); }
+.nawah-editor .empty { padding: 10px 4px; display: flex; flex-direction: column; gap: 8px; color: var(--ed-dim); font-size: 11.5px; }
+.nawah-editor .panel-foot { display: flex; gap: 6px; padding-top: 4px; border-top: 1px solid var(--ed-line-soft); }
+
+.nawah-editor .btn {
+  padding: 5px 9px; border: 1px solid #2a3946; border-radius: 5px; background: #16212c;
+  color: #d7e3ef; font: inherit; font-size: 11.5px; cursor: pointer;
+}
+.nawah-editor .btn:hover { background: #1d2b37; }
+.nawah-editor .btn.primary { background: #1fbfa9; border-color: #1fbfa9; color: #04211d; font-weight: 700; }
+.nawah-editor .btn.danger { border-color: #6d3a33; color: #ffb4a8; }
+.nawah-editor .btn.ghost { background: transparent; }
+.nawah-editor .btn.small { padding: 3px 6px; font-size: 10.5px; }
+.nawah-editor .btn.big { padding: 9px 14px; font-size: 12.5px; }
+.nawah-editor .btn.wide { width: 100%; }
+.nawah-editor .btn.left { text-align: left; }
+.nawah-editor .btn.on { border-color: #1f8f80; color: #a8f5ea; }
+
+.nawah-editor .insp-head { display: flex; align-items: center; gap: 6px; }
+.nawah-editor .name-input {
+  flex: 1 1 auto; min-width: 0; padding: 4px 6px; border: 1px solid var(--ed-line); border-radius: 5px;
+  background: #0a1119; color: var(--ed-text); font: inherit; font-weight: 600;
+}
+.nawah-editor .chk { display: inline-flex; align-items: center; gap: 4px; color: var(--ed-dim); font-size: 10.5px; }
+.nawah-editor .card { border: 1px solid var(--ed-line-soft); border-radius: 6px; background: #101821; }
+.nawah-editor .card header {
+  display: flex; align-items: center; gap: 6px; padding: 5px 7px; font-size: 11px;
+  letter-spacing: .06em; text-transform: uppercase; color: #b8c8d8;
+  border-bottom: 1px solid var(--ed-line-soft);
+}
+.nawah-editor .card .collapse { border: 0; background: transparent; color: var(--ed-dim); cursor: pointer; padding: 0; }
+.nawah-editor .card-body { padding: 7px; display: flex; flex-direction: column; gap: 6px; }
+.nawah-editor .vec { display: grid; grid-template-columns: 1fr; gap: 6px; }
+/* One field per row: at a narrow inspector, two columns of axis fields put one
+   label under the other's input and clip the value at the panel edge. */
+.nawah-editor .field { grid-template-columns: 84px 1fr 18px; }
+.nawah-editor .field { display: grid; align-items: center; gap: 5px; }
+.nawah-editor .field-label { color: var(--ed-dim); font-size: 10.5px; }
+.nawah-editor .field-unit { color: var(--ed-dim-2); font-size: 10px; }
+.nawah-editor .num, .nawah-editor .text {
+  padding: 3px 5px; border: 1px solid var(--ed-line); border-radius: 4px;
+  background: #0a1119; color: var(--ed-text); font: inherit; font-size: 11px;
+  font-variant-numeric: tabular-nums; width: 100%;
+}
+.nawah-editor .num:focus, .nawah-editor .text:focus { outline: 2px solid #2b6f68; outline-offset: -1px; }
+.nawah-editor .kv { display: flex; justify-content: space-between; gap: 8px; font-size: 11px; color: var(--ed-dim); }
+/* On the launcher a label and its value belong together: spread across the full
+   width, the value sat 600 px from its label and the row read as a label with
+   nothing beside it. */
+.nawah-editor .launcher-section .kv { display: grid; grid-template-columns: 84px 1fr; gap: 12px; max-width: 460px; }
+.nawah-editor .launcher-section .kv b { font-weight: 600; text-align: start; }
+.nawah-editor .kv b { color: #dce8f3; font-weight: 600; }
+.nawah-editor .seg { display: flex; gap: 4px; }
+.nawah-editor .seg-btn { flex: 1 1 0; padding: 4px 6px; border: 1px solid #2a3946; border-radius: 4px; background: #16212c; color: #c9d7e4; font: inherit; font-size: 10.5px; cursor: pointer; }
+.nawah-editor .seg-btn.on { background: var(--ed-on); border-color: #1f8f80; color: #a8f5ea; }
+.nawah-editor .row-actions { display: flex; gap: 6px; }
+.nawah-editor .row.disabled { display: flex; align-items: center; gap: 6px; padding: 4px 5px; border-radius: 4px; background: #0d141b; color: #7c8b99; font-size: 10.5px; }
+.nawah-editor .row.disabled .row-reason { margin-left: auto; color: #6b5f4c; font-size: 10px; max-width: 60%; text-align: right; }
+.nawah-editor .add-component { padding-top: 2px; }
+.nawah-editor .group-title { margin: 6px 0 2px; color: #6f8194; font-size: 10px; letter-spacing: .1em; text-transform: uppercase; }
+.nawah-editor .asset { display: flex; align-items: center; gap: 6px; padding: 3px 5px; border-radius: 4px; font-size: 11.5px; cursor: pointer; }
+.nawah-editor .asset:hover { background: #182330; }
+.nawah-editor .asset.current { color: #a8f5ea; }
+
+/* ---- console / profiler ---- */
+.nawah-editor .console-bar { display: flex; align-items: center; gap: 4px; }
+.nawah-editor .chip {
+  display: inline-flex; align-items: center; gap: 4px; padding: 3px 6px; border-radius: 4px;
+  border: 1px solid var(--ed-line); background: #0d141b; color: var(--ed-dim);
+  font: inherit; font-size: 10.5px; cursor: pointer;
+}
+.nawah-editor .chip.on { color: #dbe8f4; border-color: #2b3c4b; }
+.nawah-editor .chip-count { color: var(--ed-dim-2); font-variant-numeric: tabular-nums; }
+.nawah-editor .log-line { display: flex; align-items: baseline; gap: 6px; padding: 2px 4px; font-size: 11px; border-bottom: 1px solid #0d141b; }
+.nawah-editor .log-line.error { color: #ffb4a8; }
+.nawah-editor .log-line.warning { color: #f5c48d; }
+.nawah-editor .log-time { color: #5f7183; font-variant-numeric: tabular-nums; }
+.nawah-editor .log-source { color: #6f8194; }
+.nawah-editor .log-text { flex: 1 1 auto; white-space: pre-wrap; word-break: break-word; }
+.nawah-editor .log-count { color: #7f8fa0; }
+.nawah-editor .profiler .kv { padding: 2px 0; border-bottom: 1px solid #0f161e; }
+
+/* ---- scene and game views ---- */
+.nawah-editor .sceneview { padding: 0; position: relative; }
+.nawah-editor .viewport-host { position: absolute; inset: 0; }
+.nawah-editor #canvas.in-dock { position: absolute; inset: 0; width: 100%; height: 100%; }
+.nawah-editor .view-overlay { position: absolute; left: 8px; top: 8px; display: flex; gap: 5px; flex-wrap: wrap; pointer-events: none; }
+.nawah-editor .view-chip {
+  padding: 2px 6px; border-radius: 4px; background: #0a1119cc; border: 1px solid #22303c;
+  color: #c3d3e2; font-size: 10px; letter-spacing: .04em;
+}
+.nawah-editor .view-chip.on { border-color: #1f8f80; color: #a8f5ea; }
+.nawah-editor .gameview { padding: 0; }
+.nawah-editor .mirror { width: 100%; height: 100%; display: block; background: #0a0f14; }
+.nawah-editor .view-note {
+  position: absolute; left: 8px; bottom: 8px; color: var(--ed-dim-2); font-size: 10px;
+  background: #0a1119cc; padding: 2px 6px; border-radius: 4px;
+}
+
+/* ---- tables ---- */
+.nawah-editor .table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.nawah-editor .table th { text-align: left; padding: 5px 6px; color: #8ba0b3; font-weight: 600; border-bottom: 1px solid var(--ed-line); }
+.nawah-editor .table td { padding: 4px 6px; border-bottom: 1px solid #131d26; vertical-align: top; }
+.nawah-editor .table tr.off td { color: #7c8b99; }
+.nawah-editor .table .kbd-cell { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #b7e7e0; white-space: nowrap; }
+.nawah-editor .table .ok { color: #7fe9d8; }
+.nawah-editor .table .why { color: #b08a63; }
+.nawah-editor .docs { gap: 8px; }
+
+/* ---- status bar ---- */
+.nawah-editor .statusbar {
+  display: flex; align-items: center; gap: 10px; height: 22px; padding: 0 10px;
+  background: #0d141c; border-top: 1px solid var(--ed-line);
+  color: var(--ed-dim-2); font-size: 10.5px;
+}
+
+/* ---- splash, launcher ---- */
+.nawah-editor .splash {
+  position: fixed; inset: 0; z-index: 900; display: flex; flex-direction: column;
+  align-items: center; justify-content: center; gap: 12px; background: #080d12;
+  transition: opacity .3s ease;
+}
+.nawah-editor .splash.gone { opacity: 0; pointer-events: none; }
+.nawah-editor .splash-mark { color: var(--ed-accent); }
+.nawah-editor .splash h1 { margin: 0; font-size: 26px; letter-spacing: .18em; font-weight: 800; }
+.nawah-editor .splash-version { color: var(--ed-dim-2); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+.nawah-editor .splash-bar { width: 220px; height: 3px; border-radius: 2px; background: #1a2531; overflow: hidden; }
+.nawah-editor .splash-fill { height: 100%; width: 0%; background: var(--ed-accent); transition: width .25s ease; }
+.nawah-editor .splash-step { color: var(--ed-dim); font-size: 11px; }
+
+.nawah-editor .launcher {
+  position: fixed; inset: 0; z-index: 800; overflow-y: auto;
+  padding: 40px max(24px, calc(50vw - 380px));
+  background:
+    radial-gradient(120% 60% at 80% 0%, rgba(53,224,204,.08), transparent 60%),
+    linear-gradient(180deg, #0a1017, #080d12);
+}
+.nawah-editor .launcher-head { display: flex; align-items: center; gap: 12px; margin-bottom: 26px; }
+.nawah-editor .launcher-head h1 { margin: 0; font-size: 24px; letter-spacing: .12em; }
+.nawah-editor .launcher-head .sub { color: var(--ed-dim-2); font-size: 10.5px; letter-spacing: .16em; text-transform: uppercase; }
+.nawah-editor .chip { padding: 3px 8px; border-radius: 4px; border: 1px solid var(--ed-line); color: var(--ed-dim); font-size: 10.5px; }
+.nawah-editor .launcher-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 24px; }
+.nawah-editor .launcher-section { margin-bottom: 20px; }
+.nawah-editor .launcher-section h2 { margin: 0 0 8px; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: #6f8194; }
+.nawah-editor .recent-list { display: flex; flex-direction: column; gap: 4px; }
+.nawah-editor .recent {
+  display: flex; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 6px;
+  border: 1px solid var(--ed-line); background: #101821; color: var(--ed-text);
+  font: inherit; font-size: 12px; cursor: pointer; text-align: left;
+}
+.nawah-editor .recent:hover { border-color: #2b6f68; }
+.nawah-editor .launcher-foot { display: flex; align-items: center; gap: 8px; color: var(--ed-dim-2); font-size: 10.5px; border-top: 1px solid var(--ed-line); padding-top: 10px; }
+.nawah-editor .screen-state { position: fixed; inset: 0; z-index: 850; background: #0a0d11; padding: 60px; display: flex; flex-direction: column; gap: 10px; }
+.nawah-editor .screen-state h2 { color: var(--ed-error); margin: 0; }
+.nawah-editor .screen-state pre { color: #c9b6b1; white-space: pre-wrap; }
+
+/* ---- modal, toast ---- */
+/* Above the launcher: New Project and Open Project are opened from it, and a
+   dialog under the screen that opened it is a dialog nobody can press. */
+.nawah-editor .modal-host { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
+/* While a dialog is open it is the only thing a thumb can reach. The phone's
+   piece bar and the toolbar are page-level chrome at a lower z-index, and on a
+   390 px screen they were drawn straight over the dialog's own buttons: the
+   person could see the dialog and could not press Create. Hidden, not covered. */
+body:has(.modal-backdrop) #placeBar,
+body:has(.modal-backdrop) #settingsPanel,
+body:has(.modal-backdrop) .nawah-editor .toolbar { display: none !important; }
+/* And the dialog itself fits the screen, with its buttons always in reach. */
+.nawah-editor .modal { max-height: calc(100vh - 20px); display: flex; flex-direction: column; }
+.nawah-editor .modal footer { position: sticky; bottom: 0; background: var(--ed-panel); }
+.nawah-editor .modal-backdrop {
+  position: absolute; inset: 0; background: #04070ab8; display: flex; align-items: center;
+  justify-content: center; pointer-events: auto; padding: 24px;
+}
+.nawah-editor .modal {
+  width: min(520px, 100%); max-height: 84vh; display: flex; flex-direction: column;
+  border: 1px solid #2a3946; border-radius: 10px; background: #0f1720;
+  box-shadow: 0 24px 60px #000000c0;
+}
+.nawah-editor .modal.wide { width: min(860px, 100%); }
+.nawah-editor .modal header { display: flex; align-items: center; gap: 8px; padding: 10px 12px; border-bottom: 1px solid var(--ed-line); }
+.nawah-editor .modal header h2 { margin: 0; font-size: 12.5px; letter-spacing: .06em; text-transform: uppercase; color: #cfdcea; flex: 1 1 auto; }
+.nawah-editor .modal-body { padding: 12px; overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+.nawah-editor .modal footer { display: flex; justify-content: flex-end; gap: 6px; padding: 10px 12px; border-top: 1px solid var(--ed-line); }
+.nawah-editor .form-row { display: grid; grid-template-columns: 150px 1fr; align-items: center; gap: 8px; }
+.nawah-editor .form-row.column { grid-template-columns: 1fr; }
+.nawah-editor .form-row label { color: var(--ed-dim); font-size: 11px; }
+.nawah-editor .folder-list { color: #93a5b6; font-size: 10.5px; line-height: 1.6; background: #0a1119; border: 1px solid var(--ed-line); border-radius: 5px; padding: 7px; }
+.nawah-editor .rebind-list { max-height: 260px; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.nawah-editor .rebind-row { display: grid; grid-template-columns: 1fr 120px 80px; align-items: center; gap: 6px; font-size: 11px; }
+.nawah-editor .rebind-shortcut { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #b7e7e0; font-size: 10.5px; }
+.nawah-editor .tour-step { color: var(--ed-dim-2); font-size: 10px; letter-spacing: .12em; }
+.nawah-editor .tour h3 { margin: 2px 0 6px; font-size: 14px; }
+.nawah-editor .tour p { margin: 0 0 12px; color: #c2d1df; line-height: 1.6; }
+.nawah-editor .tour-actions { display: flex; justify-content: flex-end; gap: 6px; }
+.nawah-editor .toast-host { position: fixed; right: 14px; bottom: 30px; z-index: 950; display: flex; flex-direction: column; gap: 6px; align-items: flex-end; pointer-events: none; }
+.nawah-editor .toast {
+  display: flex; align-items: center; gap: 7px; max-width: 420px;
+  padding: 8px 11px; border-radius: 7px; border: 1px solid #2a3946;
+  background: #101821f2; color: #dbe8f4; font-size: 11.5px; box-shadow: 0 10px 24px #00000080;
+  transition: opacity .25s ease, transform .25s ease;
+}
+.nawah-editor .toast.error { border-color: #6d3a33; color: #ffc3b8; }
+.nawah-editor .toast.gone { opacity: 0; transform: translateY(6px); }
+
+/* ---- the phone shape -------------------------------------------------------
+   The same editor, one panel at a time, with the menus in a drawer and the
+   page's piece bar still under the thumb. Chosen by width, so a desk gets the
+   dock and a phone gets this without a second build. */
+
+.nawah-editor .drawer-btn { display: none; }
+.nawah-editor .phone-tabs { display: none; }
+
+@media (max-width: 1024px) {
+  .nawah-editor { font-size: 13px; }
+
+  .nawah-editor .titlebar { height: 44px; padding: 0 6px; gap: 6px; }
+  .nawah-editor .titlebar .title-project { max-width: 32vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .nawah-editor .titlebar .title-scene, .nawah-editor .titlebar .title-sep, .nawah-editor .titlebar .divider { display: none; }
+  .nawah-editor .drawer-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    width: 40px; height: 40px; border: 1px solid var(--ed-line); border-radius: 8px;
+    background: #16212c; color: #dbe8f4; font-size: 18px; cursor: pointer;
+  }
+
+  /* menus as a drawer from the left edge */
+  .nawah-editor .menubar {
+    position: fixed; left: 0; top: 0; bottom: 0; width: min(78vw, 320px); height: auto;
+    flex-direction: column; align-items: stretch; gap: 0; padding: 10px 8px;
+    background: #0d141c; border-right: 1px solid var(--ed-line); z-index: 400;
+    transform: translateX(-102%); transition: transform .18s ease; overflow-y: auto;
+  }
+  .nawah-editor .menubar.open { transform: translateX(0); box-shadow: 12px 0 40px #000000a0; }
+  .nawah-editor .menu-root { padding: 14px 12px; border-radius: 8px; font-size: 15px; text-align: right; }
+  /* Destinations at the foot of the drawer, set apart from the menus. */
+  .nawah-editor .drawer-destination {
+    margin: 0 0 8px; border: 1px solid #2a3946; background: #101a24; color: #eaf2f9;
+    min-height: 48px; font-weight: 700;
+  }
+
+  /* The toolbar wraps on a phone instead of scrolling: every control carries a
+     word, and a row that scrolls slices the last word in half. Two rows of
+     thumb-sized buttons, all of them whole. */
+  .nawah-editor .toolbar {
+    min-height: 52px; height: auto; flex-wrap: wrap; overflow: visible;
+    padding: 4px 6px; gap: 4px;
+  }
+  /* A finger is not a mouse: every control he hits is at least 44 px in both
+     directions, which is the smallest target a thumb hits reliably. */
+  .nawah-editor .tb-btn { height: 44px; min-width: 44px; padding: 0 10px; }
+  .nawah-editor .drawer-btn { width: 44px; height: 44px; }
+  .nawah-editor .btn { min-height: 44px; }
+  .nawah-editor .modal header .btn, .nawah-editor .modal-close { min-width: 44px; min-height: 44px; font-size: 16px; }
+  /* The launcher's own buttons carry their own height; on a phone they are the
+     first thing a thumb meets, so they get the same 44 px floor. */
+  .nawah-editor .launcher .btn, .nawah-editor .launcher-actions .btn { min-height: 44px; }
+  .nawah-editor .menu-root { min-height: 44px; }
+  .nawah-editor .tb-badge { font-size: 9px; }
+
+  /* The tabs and the toolbar are not at the top on a phone: they are in the
+     drawer (placeTopChrome moves them), laid out as a list a thumb can hit. */
+  .nawah-editor .top-chrome.in-drawer { display: flex; flex-direction: column; gap: 6px; padding: 0 0 6px; }
+  .nawah-editor .top-chrome.in-drawer .toolbar {
+    display: flex; flex-wrap: wrap; height: auto; overflow: visible; padding: 0; gap: 6px;
+    background: transparent; border: 0;
+  }
+  .nawah-editor .top-chrome.in-drawer .tb-btn { height: 44px; min-width: 44px; }
+  .nawah-editor .top-chrome.in-drawer .phone-tabs {
+    display: flex; flex-direction: column; gap: 6px; padding: 0; background: transparent; border: 0;
+  }
+  .nawah-editor .top-chrome.in-drawer .phone-tab { width: 100%; min-height: 44px; text-align: right; padding: 0 12px; }
+
+  /* the panel tabs, and one panel filling what is left */
+  .nawah-editor .phone-tabs {
+    display: flex; gap: 4px; overflow-x: auto; padding: 6px; background: var(--ed-panel-2);
+    border-bottom: 1px solid var(--ed-line); flex: 0 0 auto;
+  }
+  .nawah-editor .phone-tab {
+    flex: 0 0 auto; min-height: 44px; padding: 0 14px; border-radius: 8px;
+    border: 1px solid var(--ed-line); background: #121a23; color: var(--ed-dim);
+    font: inherit; font-size: 13px; cursor: pointer;
+  }
+  .nawah-editor .phone-tab.on { background: var(--ed-on); border-color: #1f8f80; color: #a8f5ea; }
+  /* The piece bar is fixed over the bottom of the window, so the dock's own
+     panels stop above it rather than running underneath: a panel footer that
+     sits under the bar is a control the person can see and cannot press. The
+     height comes from shell.html, which publishes it as --nawah-placebar. */
+  .nawah-editor .dock { padding-bottom: calc(var(--nawah-bottom-chrome, var(--nawah-placebar, 100px)) + 6px); }
+  .nawah-editor .phone-pane { border: 0; }
+  .nawah-editor .dock { position: relative; }
+  .nawah-editor .phone-scene { position: absolute; left: 0; right: 0; top: 0; bottom: var(--nawah-bottom-chrome, var(--nawah-placebar, 100px)); }
+  .nawah-editor .phone-sheet { position: absolute; inset: 0 0 var(--nawah-bottom-chrome, var(--nawah-placebar, 0px)) 0; background: var(--ed-panel-2); }
+
+  /* the inspector's fields are already one per row; give them room */
+  .nawah-editor .field { grid-template-columns: 92px 1fr 20px; }
+  .nawah-editor .num, .nawah-editor .text { padding: 8px 8px; font-size: 13px; }
+  .nawah-editor .btn { min-height: 40px; padding: 8px 12px; font-size: 13px; }
+  .nawah-editor .tree-row.child { padding-top: 8px; padding-bottom: 8px; }
+  .nawah-editor .tabbar { display: none; }
+  .nawah-editor .statusbar { display: none; }
+  .nawah-editor .panel-body { padding: 8px; }
+}
+
+/* The phone's chrome (toolbar and tab strip) belongs to the screen, not to the
+   drawer: when the drawer is open it covers them, and a chrome that draws over
+   the drawer is a drawer you cannot use. The UI agent's tree keeps dropping this
+   rule, so it lives here and gets re-added after every merge. */
+@media (max-width: 1024px) {
+  .nawah-editor .top-chrome:not(.in-drawer) > .toolbar,
+  .nawah-editor .top-chrome:not(.in-drawer) > .phone-tabs { display: none; }
+}
+
+
+/* Play and stop: the label is the state, and the target is a finger's size. */
+.btn.play-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 14px;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 245, 230, 0.35);
+  background: rgba(24, 40, 36, 0.9);
+  color: #c8f5e6;
+  font: 600 13px/1 inherit;
+}
+.btn.play-btn .play-mark { display: inline-flex; }
+.btn.play-btn .play-label { white-space: nowrap; }
+.btn.play-btn.on {
+  background: #d8553f;
+  border-color: #f08a76;
+  color: #fff8f5;
+}
+.playing-lock { color: #f0c07a; }
+
+
+/* The PRO badge: gold, small, and never a claim on something that does not work. */
+.pro-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 6px;
+  border: 1px solid #b98f2e;
+  background: linear-gradient(180deg, #f6d98a, #d8ac45);
+  color: #2a1d05;
+  font: 700 10px/1.2 inherit;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+  flex: 0 0 auto;
+}
+button.pro-chip { min-height: 22px; cursor: pointer; }
+.pro-card .card-body { display: grid; gap: 6px; }
+.pro-line { font: 12px/1.45 inherit; color: var(--fg, #dfe9e4); opacity: 0.9; }
+
+
+/* The PRO sheet: above the bottom chips, full height available, scrollable. */
+.pro-scrim {
+  position: fixed;
+  inset: 0;
+  background: rgba(4, 8, 12, 0.55);
+  z-index: 400;
+}
+.pro-sheet {
+  position: fixed;
+  left: 8px;
+  right: 8px;
+  bottom: 128px;
+  max-height: calc(100vh - 210px);
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  background: #101a18;
+  border: 1px solid rgba(185, 143, 46, 0.55);
+  border-radius: 14px;
+  padding: 12px 14px 16px;
+  z-index: 401;
+  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+}
+.pro-sheet-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.pro-sheet-title { font: 600 14px/1.3 inherit; color: #f3efe2; flex: 1 1 auto; }
+.pro-sheet-close {
+  flex: 0 0 auto;
+  min-width: 44px;
+  min-height: 44px;
+  border-radius: 10px;
+  border: 1px solid rgba(200, 245, 230, 0.25);
+  background: rgba(20, 32, 29, 0.9);
+  color: #c8f5e6;
+  font: 600 16px/1 inherit;
+}
+.pro-sheet-line { margin: 0 0 10px; font: 12px/1.5 inherit; color: #f0c07a; }
+.pro-sheet-body { display: grid; gap: 8px; }
+.pro-sheet .pro-line { font: 13px/1.5 inherit; color: #dfe9e4; }
+button.pro-chip.pro-chip-btn { min-height: 44px; min-width: 52px; padding: 0 12px; font-size: 11px; }
+
+/* The nine field types from 6.4 share one frame: a label, the control, and the
+   unit beside it. A refused value flashes rather than being silently changed. */
+.nawah-editor .field { display: flex; align-items: center; gap: 6px; font-size: 11.5px; min-width: 0; }
+.nawah-editor .field-label { color: var(--ed-dim); min-width: 52px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.nawah-editor .field .num, .nawah-editor .field .name-input { flex: 1 1 auto; min-width: 0; }
+.nawah-editor .vec-field { flex-direction: column; align-items: stretch; gap: 3px; }
+.nawah-editor .vec-field .vec { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
+.nawah-editor .vec-axis { display: flex; align-items: center; gap: 3px; min-width: 0; }
+.nawah-editor .vec-axis .num { width: 100%; }
+.nawah-editor .axis-tag { color: var(--ed-dim-2); font-size: 9.5px; width: 9px; text-align: center; }
+.nawah-editor .unit { color: var(--ed-dim-2); font-size: 10px; min-width: 12px; }
+.nawah-editor .refused { box-shadow: inset 0 0 0 1px #d9534f; }
+.nawah-editor .field-select { flex: 1 1 auto; min-width: 0; background: #0a1119; color: var(--ed-text); border: 1px solid var(--ed-line); border-radius: 5px; padding: 2px 4px; font: inherit; font-size: 11px; }
+.nawah-editor .asset-ref { flex-wrap: wrap; }
+.nawah-editor .asset-ref .asset-name { flex: 1 1 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.nawah-editor .swatch { width: 18px; height: 18px; border-radius: 3px; border: 1px solid var(--ed-line); }
+.nawah-editor .mask-list { display: flex; flex-direction: column; gap: 2px; max-height: 120px; overflow: auto; }
+.nawah-editor .mask-row { display: flex; align-items: center; gap: 5px; font-size: 11px; }
+.nawah-editor .curve { background: #0a1119; border: 1px solid var(--ed-line); border-radius: 5px; }
+
+/* 6.2: a property's name is a handle. Dragging it sideways changes the value;
+   the cursor says so before the drag starts. */
+.nawah-editor .field-label.scrubbable, .nawah-editor .axis-tag.scrubbable { cursor: ew-resize; user-select: none; touch-action: none; }
+.nawah-editor .field-label.scrubbable:hover, .nawah-editor .axis-tag.scrubbable:hover { color: var(--ed-text); }
+.nawah-editor .chain { align-self: flex-start; justify-self: start; width: fit-content; max-width: 100%; font-size: 10.5px; line-height: 1; padding: 2px 6px; border-radius: 4px; border: 1px solid var(--ed-line); }
+.nawah-editor .chain.on { border-color: #35e0cc; color: #35e0cc; }
+
+/* Section 5: the Active state on every row, as a dot you can press. */
+.nawah-editor .row-active { background: none; border: 0; padding: 0 2px; font-size: 11px; line-height: 1; cursor: pointer; color: var(--ed-dim-2); }
+.nawah-editor .row-active.on { color: #35e0cc; }
+.nawah-editor .row-active:hover { color: var(--ed-text); }
+.nawah-editor .tree-row.inactive .row-label { color: var(--ed-dim-2); }
+
+/* Section 5: Lock, next to Active. Same size as the dot so the two states read
+   as a pair, and a locked row's numbers dim so the lock is visible at a glance. */
+.nawah-editor .row-lock { background: none; border: 0; padding: 0 2px; font-size: 10px; line-height: 1; cursor: pointer; opacity: .45; }
+.nawah-editor .row-lock.on { opacity: 1; }
+.nawah-editor .row-lock:hover { opacity: 1; }
+
+/* Section 5: Active and Visibility are different states, so they look different.
+   Inactive: out of the world, the name goes italic and dim. Hidden: off the
+   screen but still there, the name dims but stays upright. */
+.nawah-editor .tree-row.inactive .row-label { color: var(--ed-dim-2); font-style: italic; }
+.nawah-editor .tree-row.hidden-piece .row-label { color: var(--ed-dim-2); }
+.nawah-editor .tree-row.inactive.hidden-piece .row-label { text-decoration: line-through; }
+.nawah-editor .row-eye { background: none; border: 0; padding: 0 2px; line-height: 1; cursor: pointer; color: var(--ed-dim-2); opacity: .5; }
+.nawah-editor .row-eye.on { opacity: 1; color: var(--ed-dim); }
+.nawah-editor .row-eye:hover { opacity: 1; color: var(--ed-text); }
+
+/* ---- the gizmo over the scene: the box and the three arrows ---- */
+.nawah-editor .nawah-gizmo {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  pointer-events: none; z-index: 3;
+}

@@ -1,0 +1,26 @@
+# A new street starts on a plain floor. No photograph, no street from a file:
+# a light surface, even light, and the engine's own buttons. The haze colour is
+# the floor's own colour, so the far edge fades into the sky instead of ending
+# on a line like the edge of a table.
+name شارع جديد
+
+model scenes/floor.glb at 0 0 0
+
+# The walker's body. Nothing draws the walker unless a scene carries a node with
+# this name; it is ghost so the walker never collides with the body it stands in,
+# and the page keeps it invisible until the الماشي button asks for it.
+model scenes/player/body.glb at 0 0 6 name player-body mode ghost
+
+camera.position 0 1.65 -9
+camera.target 0 1.2 20
+camera.fov 62
+
+light.direction 0.42 -0.82 -0.38
+light.intensity 4.5
+environment.intensity 0.5
+
+sky.zenith 0.58 0.69 0.80
+sky.horizon 0.86 0.87 0.85
+sky.ground 0.86 0.87 0.85
+sky.fog 0.005
+sky.ambient 0.26

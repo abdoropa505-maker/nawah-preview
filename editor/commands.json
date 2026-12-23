@@ -1,0 +1,1903 @@
+{
+  "schema": "nawah.commands/1",
+  "generatedFrom": "engine/platform/web/editor/commands.mjs",
+  "note": "The enabled rule is a function in the page. Here it is described by what it depends on and by the words it says when it says no, which is what a native UI needs to draw a disabled control honestly.",
+  "count": 97,
+  "commands": [
+    {
+      "id": "file.newProject",
+      "label": "New Project…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "file-new",
+      "shortcut": "Ctrl+N",
+      "group": "project",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "file.openProject",
+      "label": "Open Project…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "folder-open",
+      "shortcut": "Ctrl+O",
+      "group": "project",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "No saved projects on this machine yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "No saved projects on this machine yet"
+    },
+    {
+      "id": "file.openRecent",
+      "label": "Open Recent",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "history",
+      "shortcut": null,
+      "group": "project",
+      "toolbar": false,
+      "submenu": "recent",
+      "enabled": false,
+      "reasonWhenDisabled": "Nothing has been opened yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Nothing has been opened yet"
+    },
+    {
+      "id": "file.newScene",
+      "label": "New Scene",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "scene-new",
+      "shortcut": null,
+      "group": "scene",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "file.openScene",
+      "label": "Open Scene…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "scene",
+      "shortcut": null,
+      "group": "scene",
+      "toolbar": false,
+      "submenu": "scenes",
+      "enabled": false,
+      "reasonWhenDisabled": "The build carries no scene files",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The build carries no scene files"
+    },
+    {
+      "id": "file.saveScene",
+      "label": "Save Scene",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "save",
+      "shortcut": "Ctrl+S",
+      "group": "scene",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Nothing to save: the scene is unchanged",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Nothing to save: the scene is unchanged"
+    },
+    {
+      "id": "file.saveSceneAs",
+      "label": "Save Scene As…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "save-as",
+      "shortcut": "Ctrl+Shift+S",
+      "group": "scene",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "project"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "file.saveAll",
+      "label": "Save All",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "save-all",
+      "shortcut": "Ctrl+Alt+S",
+      "group": "scene",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Everything is already saved",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Everything is already saved"
+    },
+    {
+      "id": "file.importAssets",
+      "label": "Import Assets…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "import",
+      "shortcut": null,
+      "group": "assets",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "file.buildSettings",
+      "label": "Build Settings…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "build",
+      "shortcut": null,
+      "group": "build",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "file.preferences",
+      "label": "Preferences…",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "settings",
+      "shortcut": "Ctrl+,",
+      "group": "build",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "file.exit",
+      "label": "Exit",
+      "menu": [
+        "File"
+      ],
+      "section": "3.1",
+      "icon": "exit",
+      "shortcut": null,
+      "group": "end",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.undo",
+      "label": "Undo",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "undo",
+      "shortcut": "Ctrl+Z",
+      "group": "history",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Nothing to undo",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Nothing to undo"
+    },
+    {
+      "id": "edit.redo",
+      "label": "Redo",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "redo",
+      "shortcut": "Ctrl+Y",
+      "group": "history",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Nothing to redo",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Nothing to redo"
+    },
+    {
+      "id": "edit.cut",
+      "label": "Cut",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "cut",
+      "shortcut": "Ctrl+X",
+      "group": "clip",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece in the hierarchy or the scene first",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.copy",
+      "label": "Copy",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "copy",
+      "shortcut": "Ctrl+C",
+      "group": "clip",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece in the hierarchy or the scene first",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.paste",
+      "label": "Paste",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "paste",
+      "shortcut": "Ctrl+V",
+      "group": "clip",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The clipboard is empty",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The clipboard is empty"
+    },
+    {
+      "id": "edit.duplicate",
+      "label": "Duplicate",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "duplicate",
+      "shortcut": "Ctrl+D",
+      "group": "clip",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece in the hierarchy or the scene first",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.delete",
+      "label": "Delete",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "delete",
+      "shortcut": "Delete",
+      "group": "clip",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece in the hierarchy or the scene first",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.selectAll",
+      "label": "Select All",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "select-all",
+      "shortcut": "Ctrl+A",
+      "group": "select",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The scene holds nothing placed yet",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.find",
+      "label": "Find",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "search",
+      "shortcut": "Ctrl+F",
+      "group": "select",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.findProject",
+      "label": "Find in Project",
+      "menu": [
+        "Edit"
+      ],
+      "section": "13",
+      "icon": "search",
+      "shortcut": "Ctrl+Shift+F",
+      "group": "select",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.projectSettings",
+      "label": "Project Settings",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "project-settings",
+      "shortcut": null,
+      "group": "settings",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "project"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "edit.editorPreferences",
+      "label": "Editor Preferences",
+      "menu": [
+        "Edit"
+      ],
+      "section": "3.2",
+      "icon": "settings",
+      "shortcut": null,
+      "group": "settings",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.createEmpty",
+      "label": "Create Empty",
+      "menu": [
+        "GameObject"
+      ],
+      "section": "3.3",
+      "icon": "entity-new",
+      "shortcut": null,
+      "group": "entity",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "project"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.3d.cube",
+      "label": "Cube",
+      "menu": [
+        "GameObject",
+        "3D Object"
+      ],
+      "section": "3.3",
+      "icon": "mesh",
+      "shortcut": null,
+      "group": "3d",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine places .glb files and has no primitive cube mesh yet; add the .glb to the project and place it from Street Pieces",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine places .glb files and has no primitive cube mesh yet; add the .glb to the project and place it from Street Pieces"
+    },
+    {
+      "id": "gameobject.3d.sphere",
+      "label": "Sphere",
+      "menu": [
+        "GameObject",
+        "3D Object"
+      ],
+      "section": "3.3",
+      "icon": "mesh",
+      "shortcut": null,
+      "group": "3d",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine places .glb files and has no primitive sphere mesh yet; add the .glb to the project and place it from Street Pieces",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine places .glb files and has no primitive sphere mesh yet; add the .glb to the project and place it from Street Pieces"
+    },
+    {
+      "id": "gameobject.3d.capsule",
+      "label": "Capsule",
+      "menu": [
+        "GameObject",
+        "3D Object"
+      ],
+      "section": "3.3",
+      "icon": "mesh",
+      "shortcut": null,
+      "group": "3d",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine places .glb files and has no primitive capsule mesh yet; add the .glb to the project and place it from Street Pieces",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine places .glb files and has no primitive capsule mesh yet; add the .glb to the project and place it from Street Pieces"
+    },
+    {
+      "id": "gameobject.3d.plane",
+      "label": "Plane",
+      "menu": [
+        "GameObject",
+        "3D Object"
+      ],
+      "section": "3.3",
+      "icon": "mesh",
+      "shortcut": null,
+      "group": "3d",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine places .glb files and has no primitive plane mesh yet; add the .glb to the project and place it from Street Pieces",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine places .glb files and has no primitive plane mesh yet; add the .glb to the project and place it from Street Pieces"
+    },
+    {
+      "id": "gameobject.3d.cylinder",
+      "label": "Cylinder",
+      "menu": [
+        "GameObject",
+        "3D Object"
+      ],
+      "section": "3.3",
+      "icon": "mesh",
+      "shortcut": null,
+      "group": "3d",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine places .glb files and has no primitive cylinder mesh yet; add the .glb to the project and place it from Street Pieces",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine places .glb files and has no primitive cylinder mesh yet; add the .glb to the project and place it from Street Pieces"
+    },
+    {
+      "id": "gameobject.street.road",
+      "label": "Road",
+      "menu": [
+        "GameObject",
+        "Street Pieces"
+      ],
+      "section": "3.3",
+      "icon": "road",
+      "shortcut": null,
+      "group": "street",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.street.pavement",
+      "label": "Pavement",
+      "menu": [
+        "GameObject",
+        "Street Pieces"
+      ],
+      "section": "3.3",
+      "icon": "pavement",
+      "shortcut": null,
+      "group": "street",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.street.markings",
+      "label": "Lane Markings",
+      "menu": [
+        "GameObject",
+        "Street Pieces"
+      ],
+      "section": "3.3",
+      "icon": "markings",
+      "shortcut": null,
+      "group": "street",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.street.car",
+      "label": "Car",
+      "menu": [
+        "GameObject",
+        "Street Pieces"
+      ],
+      "section": "3.3",
+      "icon": "car",
+      "shortcut": null,
+      "group": "street",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.street.building",
+      "label": "Building",
+      "menu": [
+        "GameObject",
+        "Street Pieces"
+      ],
+      "section": "3.3",
+      "icon": "building",
+      "shortcut": null,
+      "group": "street",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.street.lamp",
+      "label": "Lamp Post",
+      "menu": [
+        "GameObject",
+        "Street Pieces"
+      ],
+      "section": "3.3",
+      "icon": "light",
+      "shortcut": null,
+      "group": "street",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "gameobject.light.directional",
+      "label": "Directional",
+      "menu": [
+        "GameObject",
+        "Light"
+      ],
+      "section": "3.3",
+      "icon": "light",
+      "shortcut": null,
+      "group": "light",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Lights are not entities yet: the scene carries one directional sun, set in the scene file",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Lights are not entities yet: the scene carries one directional sun, set in the scene file"
+    },
+    {
+      "id": "gameobject.light.point",
+      "label": "Point",
+      "menu": [
+        "GameObject",
+        "Light"
+      ],
+      "section": "3.3",
+      "icon": "light",
+      "shortcut": null,
+      "group": "light",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Lights are not entities yet: the scene carries one directional sun, set in the scene file",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Lights are not entities yet: the scene carries one directional sun, set in the scene file"
+    },
+    {
+      "id": "gameobject.light.spot",
+      "label": "Spot",
+      "menu": [
+        "GameObject",
+        "Light"
+      ],
+      "section": "3.3",
+      "icon": "light",
+      "shortcut": null,
+      "group": "light",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Lights are not entities yet: the scene carries one directional sun, set in the scene file",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Lights are not entities yet: the scene carries one directional sun, set in the scene file"
+    },
+    {
+      "id": "gameobject.light.area",
+      "label": "Area",
+      "menu": [
+        "GameObject",
+        "Light"
+      ],
+      "section": "3.3",
+      "icon": "light",
+      "shortcut": null,
+      "group": "light",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The renderer has one directional sun and no area lights (section 21 step 1 is where lights as entities come in)",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The renderer has one directional sun and no area lights (section 21 step 1 is where lights as entities come in)"
+    },
+    {
+      "id": "gameobject.camera",
+      "label": "Camera",
+      "menu": [
+        "GameObject"
+      ],
+      "section": "3.3",
+      "icon": "camera",
+      "shortcut": null,
+      "group": "light",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "There is one camera, owned by the scene; camera entities arrive with the Game view work (section 21 step 3)",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "There is one camera, owned by the scene; camera entities arrive with the Game view work (section 21 step 3)"
+    },
+    {
+      "id": "gameobject.audio.audioSource",
+      "label": "Audio Source",
+      "menu": [
+        "GameObject",
+        "Audio"
+      ],
+      "section": "3.3",
+      "icon": "audio",
+      "shortcut": null,
+      "group": "audio",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine has no audio mixer yet (section 3.5 lists an Audio Mixer panel for it)",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine has no audio mixer yet (section 3.5 lists an Audio Mixer panel for it)"
+    },
+    {
+      "id": "gameobject.audio.audioListener",
+      "label": "Audio Listener",
+      "menu": [
+        "GameObject",
+        "Audio"
+      ],
+      "section": "3.3",
+      "icon": "audio",
+      "shortcut": null,
+      "group": "audio",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The engine has no audio mixer yet (section 3.5 lists an Audio Mixer panel for it)",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The engine has no audio mixer yet (section 3.5 lists an Audio Mixer panel for it)"
+    },
+    {
+      "id": "gameobject.ui.canvas",
+      "label": "Canvas",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Canvas in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Canvas in yet"
+    },
+    {
+      "id": "gameobject.ui.panel",
+      "label": "Panel",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Panel in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Panel in yet"
+    },
+    {
+      "id": "gameobject.ui.button",
+      "label": "Button",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Button in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Button in yet"
+    },
+    {
+      "id": "gameobject.ui.text",
+      "label": "Text",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Text in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Text in yet"
+    },
+    {
+      "id": "gameobject.ui.image",
+      "label": "Image",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Image in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Image in yet"
+    },
+    {
+      "id": "gameobject.ui.slider",
+      "label": "Slider",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Slider in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Slider in yet"
+    },
+    {
+      "id": "gameobject.ui.toggle",
+      "label": "Toggle",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Toggle in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Toggle in yet"
+    },
+    {
+      "id": "gameobject.ui.input-field",
+      "label": "Input Field",
+      "menu": [
+        "GameObject",
+        "UI"
+      ],
+      "section": "3.3",
+      "icon": "ui",
+      "shortcut": null,
+      "group": "ui",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Input Field in yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Runtime UI widgets are section 9, the next increment after this one; the engine has no widget tree to create Input Field in yet"
+    },
+    {
+      "id": "gameobject.effects.particle-system",
+      "label": "Particle System",
+      "menu": [
+        "GameObject",
+        "Effects"
+      ],
+      "section": "3.3",
+      "icon": "effects",
+      "shortcut": null,
+      "group": "effects",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Effects are not in the renderer yet; nothing would draw a particle system",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Effects are not in the renderer yet; nothing would draw a particle system"
+    },
+    {
+      "id": "gameobject.effects.decal",
+      "label": "Decal",
+      "menu": [
+        "GameObject",
+        "Effects"
+      ],
+      "section": "3.3",
+      "icon": "effects",
+      "shortcut": null,
+      "group": "effects",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Effects are not in the renderer yet; nothing would draw a decal",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Effects are not in the renderer yet; nothing would draw a decal"
+    },
+    {
+      "id": "gameobject.effects.volume",
+      "label": "Volume",
+      "menu": [
+        "GameObject",
+        "Effects"
+      ],
+      "section": "3.3",
+      "icon": "effects",
+      "shortcut": null,
+      "group": "effects",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Effects are not in the renderer yet; nothing would draw a volume",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Effects are not in the renderer yet; nothing would draw a volume"
+    },
+    {
+      "id": "component.transform",
+      "label": "Transform",
+      "menu": [
+        "Component"
+      ],
+      "section": "3.4",
+      "icon": "transform",
+      "shortcut": null,
+      "group": "component",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Transform is on every piece already: the inspector edits it directly",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Transform is on every piece already: the inspector edits it directly"
+    },
+    {
+      "id": "component.meshRenderer",
+      "label": "Mesh Renderer",
+      "menu": [
+        "Component"
+      ],
+      "section": "3.4",
+      "icon": "mesh",
+      "shortcut": null,
+      "group": "component",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece first",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "component.collider",
+      "label": "Collider",
+      "menu": [
+        "Component"
+      ],
+      "section": "3.4",
+      "icon": "collider",
+      "shortcut": null,
+      "group": "component",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Collision uses each model's own bounds; there is no collider component to add or size yet (section 6.3 lists it)",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Collision uses each model's own bounds; there is no collider component to add or size yet (section 6.3 lists it)"
+    },
+    {
+      "id": "component.script",
+      "label": "Script",
+      "menu": [
+        "Component"
+      ],
+      "section": "3.4",
+      "icon": "script",
+      "shortcut": null,
+      "group": "component",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Lua scripts run at scene level; attaching one to a piece is not wired yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Lua scripts run at scene level; attaching one to a piece is not wired yet"
+    },
+    {
+      "id": "component.light",
+      "label": "Light",
+      "menu": [
+        "Component"
+      ],
+      "section": "3.4",
+      "icon": "light",
+      "shortcut": null,
+      "group": "component",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "No per-entity light component: the sun lives in the scene",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "No per-entity light component: the sun lives in the scene"
+    },
+    {
+      "id": "component.audioSource",
+      "label": "Audio Source",
+      "menu": [
+        "Component"
+      ],
+      "section": "3.4",
+      "icon": "audio",
+      "shortcut": null,
+      "group": "component",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "No audio system in the engine yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "No audio system in the engine yet"
+    },
+    {
+      "id": "assets.import",
+      "label": "Import…",
+      "menu": [
+        "Assets"
+      ],
+      "section": "3.1",
+      "icon": "import",
+      "shortcut": null,
+      "group": "assets",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "assets.reimportAll",
+      "label": "Reimport All",
+      "menu": [
+        "Assets"
+      ],
+      "section": "7",
+      "icon": "refresh",
+      "shortcut": null,
+      "group": "assets",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Nothing has been imported",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Nothing has been imported"
+    },
+    {
+      "id": "assets.createMaterial",
+      "label": "Create Material",
+      "menu": [
+        "Assets"
+      ],
+      "section": "7",
+      "icon": "material",
+      "shortcut": null,
+      "group": "assets",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Materials come from the .glb; the material editor is section 3.5 and not built",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Materials come from the .glb; the material editor is section 3.5 and not built"
+    },
+    {
+      "id": "assets.reveal",
+      "label": "Reveal in File Manager",
+      "menu": [
+        "Assets"
+      ],
+      "section": "7",
+      "icon": "folder-open",
+      "shortcut": null,
+      "group": "assets",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "A browser page cannot open a file manager; use the download button in the project panel",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "A browser page cannot open a file manager; use the download button in the project panel"
+    },
+    {
+      "id": "assets.copyPath",
+      "label": "Copy Asset Path",
+      "menu": [
+        "Assets"
+      ],
+      "section": "7",
+      "icon": "copy",
+      "shortcut": null,
+      "group": "assets",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece first",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.scene",
+      "label": "Scene",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+1",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.game",
+      "label": "Game",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+2",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.hierarchy",
+      "label": "Hierarchy",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+3",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.inspector",
+      "label": "Inspector",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+4",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.project",
+      "label": "Project",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+5",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.console",
+      "label": "Console",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+6",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.profiler",
+      "label": "Profiler",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": "Ctrl+7",
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.documentation",
+      "label": "Documentation",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "window.animation",
+      "label": "Animation",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The Animation panel is not built yet; it is not in section 21's first step",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The Animation panel is not built yet; it is not in section 21's first step"
+    },
+    {
+      "id": "window.animator",
+      "label": "Animator",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The Animator panel is not built yet; it is not in section 21's first step",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The Animator panel is not built yet; it is not in section 21's first step"
+    },
+    {
+      "id": "window.materialEditor",
+      "label": "Material Editor",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The Material Editor panel is not built yet; it is not in section 21's first step",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The Material Editor panel is not built yet; it is not in section 21's first step"
+    },
+    {
+      "id": "window.inputDebugger",
+      "label": "Input Debugger",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Input actions and the debugger are section 11, the increment after this one",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Input actions and the debugger are section 11, the increment after this one"
+    },
+    {
+      "id": "window.audioMixer",
+      "label": "Audio Mixer",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The Audio Mixer panel is not built yet; it is not in section 21's first step",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The Audio Mixer panel is not built yet; it is not in section 21's first step"
+    },
+    {
+      "id": "window.buildReport",
+      "label": "Build Report",
+      "menu": [
+        "Window"
+      ],
+      "section": "3.5",
+      "icon": "panel",
+      "shortcut": null,
+      "group": "panels",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "No build has run: the web build has no build pipeline yet (see Build Settings)",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "No build has run: the web build has no build pipeline yet (see Build Settings)"
+    },
+    {
+      "id": "window.resetLayout",
+      "label": "Reset Layout",
+      "menu": [
+        "Window"
+      ],
+      "section": "2.2",
+      "icon": "layout-reset",
+      "shortcut": null,
+      "group": "layout",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "tool.select",
+      "label": "Select Tool",
+      "menu": null,
+      "section": "4",
+      "icon": "cursor-select",
+      "shortcut": "Q",
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "tool.move",
+      "label": "Move Tool",
+      "menu": null,
+      "section": "4",
+      "icon": "move-3d",
+      "shortcut": "W",
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "tool.rotate",
+      "label": "Rotate Tool",
+      "menu": null,
+      "section": "4",
+      "icon": "rotate-3d",
+      "shortcut": "E",
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "tool.scale",
+      "label": "Scale Tool",
+      "menu": null,
+      "section": "4",
+      "icon": "scale-3d",
+      "shortcut": "R",
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "tool.rect",
+      "label": "Rect Tool",
+      "menu": null,
+      "section": "4",
+      "icon": "rect",
+      "shortcut": "T",
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.focusSelection",
+      "label": "Focus Selection",
+      "menu": null,
+      "section": "13",
+      "icon": "focus",
+      "shortcut": "F",
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece to frame it",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.space",
+      "label": "Transform Space",
+      "menu": null,
+      "section": "4",
+      "icon": "space",
+      "shortcut": null,
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Select a piece to choose a transform space for",
+      "dependsOn": [
+        "selection"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.pivot",
+      "label": "Pivot Mode",
+      "menu": null,
+      "section": "4",
+      "icon": "pivot",
+      "shortcut": null,
+      "group": "tools",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "Pivot mode turns a selection around its centre; it needs more than one piece selected",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "Pivot mode turns a selection around its centre; it needs more than one piece selected"
+    },
+    {
+      "id": "toolbar.snap",
+      "label": "Grid Snap",
+      "menu": null,
+      "section": "4",
+      "icon": "snap",
+      "shortcut": null,
+      "group": "snap",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.angleSnap",
+      "label": "Angle Snap",
+      "menu": null,
+      "section": "4",
+      "icon": "angle-snap",
+      "shortcut": null,
+      "group": "snap",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.play",
+      "label": "Play",
+      "menu": null,
+      "section": "4",
+      "icon": "play",
+      "shortcut": "Ctrl+P",
+      "group": "run",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "engine"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.pause",
+      "label": "Pause",
+      "menu": null,
+      "section": "4",
+      "icon": "pause",
+      "shortcut": null,
+      "group": "run",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.step",
+      "label": "Step",
+      "menu": null,
+      "section": "4",
+      "icon": "step",
+      "shortcut": null,
+      "group": "run",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "toolbar.build",
+      "label": "Build",
+      "menu": null,
+      "section": "4",
+      "icon": "build",
+      "shortcut": null,
+      "group": "run",
+      "toolbar": true,
+      "submenu": null,
+      "enabled": false,
+      "reasonWhenDisabled": "The web build has no build pipeline: Build Settings stores the target, nothing compiles it yet",
+      "dependsOn": [
+        "never"
+      ],
+      "reasonWithSelection": "The web build has no build pipeline: Build Settings stores the target, nothing compiles it yet"
+    },
+    {
+      "id": "help.documentation",
+      "label": "Documentation",
+      "menu": [
+        "Help"
+      ],
+      "section": "13",
+      "icon": "book",
+      "shortcut": "F1",
+      "group": "help",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "help.commands",
+      "label": "Command Reference",
+      "menu": [
+        "Help"
+      ],
+      "section": "3",
+      "icon": "list",
+      "shortcut": null,
+      "group": "help",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    },
+    {
+      "id": "help.about",
+      "label": "About Nawah",
+      "menu": [
+        "Help"
+      ],
+      "section": "0",
+      "icon": "info",
+      "shortcut": null,
+      "group": "help",
+      "toolbar": false,
+      "submenu": null,
+      "enabled": true,
+      "reasonWhenDisabled": null,
+      "dependsOn": [
+        "always"
+      ],
+      "reasonWithSelection": null
+    }
+  ],
+  "section13": [
+    {
+      "chord": "Ctrl+S",
+      "command": "file.saveScene",
+      "context": "General"
+    },
+    {
+      "chord": "Ctrl+Shift+S",
+      "command": "file.saveSceneAs",
+      "context": "General"
+    },
+    {
+      "chord": "Ctrl+Z / Ctrl+Y",
+      "command": "edit.undo",
+      "context": "General"
+    },
+    {
+      "chord": "Q/W/E/R",
+      "command": "tool.select",
+      "context": "Scene"
+    },
+    {
+      "chord": "F",
+      "command": "toolbar.focusSelection",
+      "context": "Scene"
+    },
+    {
+      "chord": "Delete",
+      "command": "edit.delete",
+      "context": "Scene/Project"
+    },
+    {
+      "chord": "Ctrl+D",
+      "command": "edit.duplicate",
+      "context": "Scene/Project"
+    },
+    {
+      "chord": "Ctrl+P",
+      "command": "toolbar.play",
+      "context": "Editor"
+    },
+    {
+      "chord": "Ctrl+Shift+F",
+      "command": "edit.findProject",
+      "context": "Project"
+    },
+    {
+      "chord": "F1",
+      "command": "help.documentation",
+      "context": "General"
+    }
+  ]
+}

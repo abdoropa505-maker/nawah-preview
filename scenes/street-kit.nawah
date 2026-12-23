@@ -1,0 +1,40 @@
+# A short street laid out from the generated pieces in scenes/street.
+# Every piece has its origin on the road surface at the centre of its
+# footprint, so a placement is a position and a quarter turn.
+name Street Kit
+
+model scenes/street/road-straight-20.glb at 0 0 10
+model scenes/street/markings-centre-20.glb at 0 0 10
+model scenes/street/markings-edge-20.glb at 2.6 0 10
+model scenes/street/markings-edge-20.glb at -2.6 0 10
+model scenes/street/kerb-pavement-20.glb at 2.75 0 10
+model scenes/street/kerb-pavement-20.glb at -2.75 0 10 rot 180
+model scenes/street/road-straight-20.glb at 0 0 30
+model scenes/street/markings-centre-20.glb at 0 0 30
+model scenes/street/markings-edge-20.glb at 2.6 0 30
+model scenes/street/markings-edge-20.glb at -2.6 0 30
+model scenes/street/kerb-pavement-20.glb at 2.75 0 30
+model scenes/street/kerb-pavement-20.glb at -2.75 0 30 rot 180
+
+model scenes/street/junction-4way.glb at 0 0 43.5
+model scenes/street/markings-zebra.glb at 0 0 7.0
+model scenes/street/drain-manhole.glb at 2.4 0 9.0
+
+# The walker's body: nothing draws the walker unless a scene carries a node with
+# this name. It is ghost so the walker never collides with the body it stands in,
+# and the page keeps it invisible until the الماشي button asks for it.
+model scenes/player/body.glb at 0 0 6 name player-body mode ghost
+
+camera.position 0.9 1.65 -3.0
+camera.target 0 0.7 18
+camera.fov 58
+
+environment Assets/Library/HDRIs/urban_street_01_2k.hdr
+environment.intensity 0.75
+light.direction 0.35 -0.55 -0.76
+light.color 1.0 0.95 0.87
+light.intensity 3.2
+sky.zenith 0.05 0.14 0.38
+sky.horizon 0.45 0.55 0.66
+sky.ground 0.10 0.10 0.10
+sky.fog 0.0011
